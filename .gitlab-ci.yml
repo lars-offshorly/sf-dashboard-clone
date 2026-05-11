@@ -1,0 +1,145 @@
+stages:
+  - test
+  - build
+  - deploy
+
+default:
+    image: public.ecr.aws/v5v9u0r4/docker-awscli:latest
+
+.deploy_variables: &deploy_variables
+    variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    AWS_ACCESS_KEY_ID: "$AWS_ACCESS_KEY_ID"
+    AWS_SECRET_ACCESS_KEY: "$AWS_SECRET_ACCESS_KEY"
+    AWS_DEFAULT_REGION: "$AWS_DEFAULT_REGION"
+
+.test_template: &test_template
+    stage: test
+    image: python:3.10
+    services:
+      - name: postgres:latest
+    script:
+    - cp $DEV_VARIABLES .env
+    - echo -e '\nDATABASE_URL=postgresql://knit_dashboard:knit_dashboard@postgres:5432/knit_dashboard\n' >> .env
+    - sed -i '/^SENTRY_DSN=/d' .env
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip3 install --upgrade pip setuptools wheel
+    - pip3 install poetry
+    - poetry install
+    - alembic upgrade head
+    - python -m pytest
+    - black . --check
+    - flake8
+    - mypy .
+    - pylint core v1
+
+.build_template: &build_template
+  stage: build
+  services:
+    - name: docker:20.10.16-dind
+      alias: docker
+  script:
+    - docker build -t $REGISTRY_URL -f docker/Dockerfile .
+    - aws ecr get-login-password | docker login --username AWS --password-stdin $AWS_REGISTRY_URL
+    - docker push $REGISTRY_URL
+
+.deploy_template: &deploy_template
+    stage: deploy
+    services:
+    - name: docker:20.10.16-dind
+      alias: docker
+    script:
+    - aws s3 cp .env s3://knit-ecs-config/knit-dashboard/${CI_ENVIRONMENT_NAME}/
+    - aws ecs update-service --region $AWS_DEFAULT_REGION --cluster $CI_AWS_ECS_CLUSTER --service $CI_AWS_ECS_FASTAPI_SERVICE  --desired-count 1 --force-new-deployment
+    - aws ecs update-service --region $AWS_DEFAULT_REGION --cluster $CI_AWS_ECS_CLUSTER --service $CI_AWS_ECS_LISTENER_SERVICE  --desired-count 1 --force-new-deployment
+    - aws ecs update-service --region $AWS_DEFAULT_REGION --cluster $CI_AWS_ECS_CLUSTER --service $CI_AWS_ECS_CELERY_SERVICE  --desired-count 1 --force-new-deployment
+
+test_mr:
+  <<: *test_template
+  variables:
+    <<: *deploy_variables
+    POSTGRES_USER: "knit_dashboard"
+    POSTGRES_DB: "knit_dashboard"
+    POSTGRES_PASSWORD: "knit_dashboard"
+  only:
+    - merge_requests
+    - dev
+
+build_dev:
+    <<: *build_template
+    variables:
+        <<: *deploy_variables
+        REGISTRY_URL: "$AWS_REGISTRY_URL/${CI_ENVIRONMENT_NAME}-knit-dashboard"
+    environment:
+        name: dev
+    only:
+        - dev
+
+deploy_dev:
+    <<: *deploy_template
+    before_script:
+    - cp $DEV_VARIABLES .env
+    variables:
+        <<: *deploy_variables
+        CI_AWS_ECS_CLUSTER: "${CI_ENVIRONMENT_NAME}-knit"
+        CI_AWS_ECS_FASTAPI_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-fast-api"
+        CI_AWS_ECS_LISTENER_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-listener"
+        CI_AWS_ECS_CELERY_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-celery"
+    environment:
+        name: dev
+    only:
+        - dev
+
+build_staging:
+    <<: *build_template
+    variables:
+        <<: *deploy_variables
+        REGISTRY_URL: "$AWS_REGISTRY_URL/${CI_ENVIRONMENT_NAME}-knit-dashboard"
+    environment:
+        name: staging
+    only:
+        - main
+
+deploy_staging:
+    <<: *deploy_template
+    before_script:
+    - cp $STAGING_VARIABLES .env
+    variables:
+        <<: *deploy_variables
+        CI_AWS_ECS_CLUSTER: "${CI_ENVIRONMENT_NAME}-knit"
+        CI_AWS_ECS_FASTAPI_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-fast-api"
+        CI_AWS_ECS_LISTENER_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-listener"
+        CI_AWS_ECS_CELERY_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-celery"
+    environment:
+        name: staging
+    only:
+        - main
+
+build_prod:
+    <<: *build_template
+    when: manual
+    variables:
+        <<: *deploy_variables
+        REGISTRY_URL: "$AWS_REGISTRY_URL/${CI_ENVIRONMENT_NAME}-knit-dashboard"
+    environment:
+        name: prod
+    only:
+        - main
+
+deploy_prod:
+    <<: *deploy_template
+    when: manual
+    before_script:
+    - cp $PROD_VARIABLES .env
+    variables:
+        <<: *deploy_variables
+        CI_AWS_ECS_CLUSTER: "${CI_ENVIRONMENT_NAME}-knit"
+        CI_AWS_ECS_FASTAPI_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-fast-api"
+        CI_AWS_ECS_LISTENER_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-listener"
+        CI_AWS_ECS_CELERY_SERVICE: "${CI_ENVIRONMENT_NAME}-knit-dashboard-celery"
+    environment:
+        name: prod
+    only:
+        - main

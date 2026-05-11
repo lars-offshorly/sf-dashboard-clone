@@ -1,0 +1,20 @@
+version: "3.10"
+
+services:
+  db:
+    image: postgres:13-alpine
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=fastapi_db
+      - POSTGRES_USER=dashboard_user
+      - POSTGRES_PASSWORD=supersecretpassword
+  web:
+    build: .
+    command: python main.py
+    volumes:
+      - .:/code
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db

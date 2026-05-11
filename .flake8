@@ -1,0 +1,18 @@
+[flake8]
+max-line-length = 120
+max-complexity=10
+inline-quotes="
+multiline-quotes="""
+docstring-quotes="""
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    .env,
+    venv*,
+    migrations*,
+    manage.py,
+    *_pb2*,
+    */migrations/*.py
+
+ignore=E501,F401,F841,F403,W503,E203

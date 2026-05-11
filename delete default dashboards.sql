@@ -1,0 +1,74 @@
+-- to avoid accidentally deleting objects, comment the script
+
+-- delete
+-- from parameter p
+-- where p.widget_id in (
+--     select id from widget w
+--     where w.dashboard_id in (
+--         select d.id from dashboard d
+--         join dashboard_template dt on d.dashboard_template_id = dt.id
+--         where d.dashboard_template_id is not null and dt.uid is not null
+--         )
+--     );
+--
+--
+-- delete
+-- from dataset p
+-- where p.widget_id in (
+--     select id from widget w
+--     where w.dashboard_id in (
+--         select d.id from dashboard d
+--         join dashboard_template dt on d.dashboard_template_id = dt.id
+--         where d.dashboard_template_id is not null and dt.uid is not null
+--         )
+--     );
+--
+--
+-- delete
+-- from formula p
+-- where p.widget_id in (
+--     select id from widget w
+--     where w.dashboard_id in (
+--         select d.id from dashboard d
+--         join dashboard_template dt on d.dashboard_template_id = dt.id
+--         where d.dashboard_template_id is not null and dt.uid is not null
+--         )
+--     );
+--
+--
+-- delete
+-- from widget_settings p
+-- where p.widget_id in (
+--     select id from widget w
+--     where w.dashboard_id in (
+--         select d.id from dashboard d
+--         join dashboard_template dt on d.dashboard_template_id = dt.id
+--         where d.dashboard_template_id is not null and dt.uid is not null
+--         )
+--     );
+--
+--
+-- delete
+-- from widget w
+-- where w.dashboard_id in (
+--     select d.id from dashboard d
+--     where d.dashboard_template_id in (
+--         select dt.id from dashboard_template dt where dt.uid is not null
+--         )
+--     );
+--
+-- delete
+-- from dashboard_user du
+-- where du.dashboard_id in (
+--     select d.id from dashboard d
+--     where d.dashboard_template_id in (
+--         select dt.id from dashboard_template dt where dt.uid is not null
+--         )
+--     );
+--
+--
+-- delete
+-- from dashboard d
+-- where d.dashboard_template_id in (
+--     select dt.id from dashboard_template dt where dt.uid is not null
+--     )

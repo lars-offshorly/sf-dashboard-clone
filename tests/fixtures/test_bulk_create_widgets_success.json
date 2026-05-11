@@ -1,0 +1,256 @@
+{
+  "dashboardId": 124,
+  "widgets": [
+    {
+        "id": 1,
+        "name": "Number",
+        "typeId": 1,
+        "order": 0,
+        "settings": {
+          "width": 3,
+          "height": 3,
+          "xAxis": 0,
+          "yAxis": 0,
+          "fontFamily": "arial",
+          "fontStyle": "normal",
+          "format": "number",
+          "alignment": "center",
+          "decimal": 0,
+          "currency": "$ - USD",
+          "showTimePeriod": false,
+          "showComparisonRate": false
+        },
+        "datasets": [
+          {
+            "id": 2,
+            "abbreviation": "E",
+            "color": "var(--color-mono-700)",
+            "colorType": "theme",
+            "dataSource": "employees",
+            "module": "HR Hub",
+            "name": "Employees Dataset",
+            "operation": "count",
+            "filters": {"items":  []},
+            "order": 1
+          }
+        ],
+        "formula": [
+          {
+            "id": 3,
+            "type": "dataset",
+            "value": "2",
+            "order": 0
+          },
+          {
+            "id": 4,
+            "type": "operator",
+            "value": "add",
+            "order": 1
+          },
+          {
+            "id": 5,
+            "type": "number",
+            "value": "15",
+            "order": 2
+          }
+        ]
+    },
+    {
+      "id": 6,
+      "name": "Text",
+      "description": "This Text will be displayed on the widget",
+      "settings": {
+        "width": 3,
+        "height": 3,
+        "xAxis": 0,
+        "yAxis": 0
+      },
+      "typeId": 2,
+      "order": 0
+    },
+    {
+      "id": 7,
+      "name": "Chart",
+      "settings": {
+        "width": 6,
+        "height": 3,
+        "xAxis": 0,
+        "yAxis": 0,
+        "chartLegendPosition": "top",
+        "chartLegendSymbol": "square",
+        "chartSeries": [],
+        "chartType": "bar",
+        "chartXAxisInterval": 10,
+        "chartXAxisMaxValue": 0,
+        "chartXAxisMaxValueType": "auto",
+        "chartXAxisMinValue": 0,
+        "chartXAxisMinValueType": "auto",
+        "chartXAxisPosition": "bottom",
+        "chartYAxisInterval": 10,
+        "chartYAxisMaxValue": 0,
+        "chartYAxisMaxValueType": "auto",
+        "chartYAxisMinValue": 0,
+        "chartYAxisMinValueType": "auto",
+        "chartYAxisPosition": [
+          {
+            "name": "left",
+            "position": "left",
+            "valueId": 0
+          }
+        ],
+        "fontFamily": "arial",
+        "fontSize": "md",
+        "fontStyle": "normal",
+        "listColumnFont": ",",
+        "listColumnFontSize": "center",
+        "listColumnStyle": "visible",
+        "listColumnColorType": "{}",
+        "listHideColumn": [
+          "value"
+        ],
+        "timePeriodFilters": [
+          {
+            "filterName": "Employees",
+            "id": "employees",
+            "type": "",
+            "value": "employmentStatus||employmentType||employmentName"
+          }
+        ]
+      },
+      "datasets": [
+        {
+          "id": 8,
+          "abbreviation": "E",
+          "color": "var(--color-mono-700)",
+          "colorType": "theme",
+          "dataSource": "employees",
+          "endDate": null,
+          "filters": {
+            "items": [
+              {
+                "filterType": "default",
+                "type": "gender",
+                "value": "Male"
+              },
+              {
+                "filterType": "default",
+                "type": "gender",
+                "value": "Female"
+              }
+            ]
+          },
+          "module": "HR Hub",
+          "name": "Employees",
+          "operation": "count",
+          "order": 1
+        }
+      ],
+      "parameters": [
+        {
+          "id": 9,
+          "dateFrom": null,
+          "dateInterval": null,
+          "dateTo": null,
+          "displayName": "Department",
+          "fields": [
+            "Marketing",
+            "Learning & Development",
+            "Software Development"
+          ],
+          "fieldTitles": [
+            "Marketing",
+            "Learning & Development",
+            "Software Development"
+          ],
+          "filterId": "department",
+          "filterType": "default",
+          "name": "department",
+          "numberInterval": null,
+          "numberMax": null,
+          "numberMin": null,
+          "order": 0,
+          "parameterType": null
+        }
+      ],
+      "typeId": 3,
+      "order": 0
+    },
+    {
+      "id": 10,
+      "name": "List",
+      "settings": {
+        "width": 6,
+        "height": 3,
+        "xAxis": 0,
+        "yAxis": 0,
+        "alignment": "left",
+        "columnFormats": [],
+        "listBodyColor": "#eff1f3",
+        "listBodyColorType": "theme",
+        "listBodyFont": "arial",
+        "listBodySize": "md",
+        "listBodyStyle": "normal",
+        "listColumnAuto": false,
+        "listColumnColor": "#685d79",
+        "listColumnColorType": "theme",
+        "listColumnFont": "arial",
+        "listColumnFontSize": "md",
+        "listColumnNumber": 4,
+        "listColumnStyle": "normal",
+        "listColumnWidth": 250,
+        "listFullTable": false,
+        "listHideColumn": []
+      },
+      "datasets": [
+        {
+          "id": 11,
+          "abbreviation": "E",
+          "color": "var(--color-mono-700)",
+          "colorType": "theme",
+          "dataSource": "employees",
+          "module": "HR Hub",
+          "name": "Employees",
+          "operation": "count",
+          "order": 1,
+          "filters": {"items":  []}
+        }
+      ],
+      "parameters": [
+        {
+          "id": 12,
+          "name": "employmentType",
+          "displayName": "Employment Type",
+          "filterType": "default",
+          "filterId": "employmentType",
+          "fields": [
+            "Regular"
+          ],
+          "numberInterval": null,
+          "numberMax": null,
+          "numberMin": null,
+          "dateFrom": null,
+          "dateInterval": null,
+          "dateTo": null,
+          "order": 0,
+          "sortType": "asc"
+        }
+      ],
+      "typeId": 4,
+      "order": 0
+    },
+     {
+      "id": 13,
+      "name": "Embed",
+      "settings": {
+        "width": 12,
+        "height": 5,
+        "xAxis": 0,
+        "yAxis": 0,
+        "currency": "https://lookerstudio.google.com/u/0/"
+      },
+      "typeId": 10,
+      "order": 0
+    }
+
+  ]
+}

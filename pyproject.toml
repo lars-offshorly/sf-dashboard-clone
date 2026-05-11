@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "dashboard"
+version = "0.1.0"
+description = ""
+authors = ["Knit team"]
+readme = "README.md"
+package-mode = false
+
+
+[tool.poetry.dependencies]
+python = "^3.10"
+psycopg2-binary = "2.9.5"
+sqlalchemy = ">=2.0.7"
+fastapi = "0.94.1"
+sqlalchemy-utils = "0.40.0"
+uvicorn = "0.21.0"
+alembic = "1.10.2"
+autoflake = "2.0.2"
+flake8 = "6.0.0"
+mypy = "1.1.1"
+import-linter = "1.8.0"
+pylint = "2.17.0"
+python-dotenv = "0.20.0"
+dependency-injector = "4.39.1"
+pytest = "7.2.2"
+requests = "2.28.2"
+httpx = "0.23.3"
+fastapi-pagination = "0.12.2"
+sentry-sdk = {version = "1.19.1", extras = ["fastapi"]}
+pydantic = {version = "1.10.6", extras = ["email"]}
+black = "^23.3.0"
+types-requests = "^2.28.11.17"
+sqladmin = "^0.13.0"
+itsdangerous = "^2.1.2"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+types-python-jose = "^3.3.4.8"
+redis = "5.0.1"
+python-dateutil = "^2.8.2"
+types-python-dateutil = "^2.8.19.14"
+boto3 = "^1.34.66"
+aiohttp = "^3.11.18"
+typer = {extras = ["all"], version = "^0.16.0"}
+celery = {extras = ["redis"], version = "^5.5.3"}
+pytz = "^2025.2"
+factory-boy = "^3.3.3"
+gunicorn = "^25.1.0"
+
+[tool.poetry.group.dev.dependencies]
+fakeredis = "^2.34.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
